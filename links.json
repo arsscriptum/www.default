@@ -2,15 +2,29 @@
   {
     "Name": "QBittorrentVPN",
     "Link": "http://10.0.0.111:8080/",
-    "Icon": "localservers/qbittorrentvpn/bittorrent.ico",
-    "Description": "A local qbittorrentvpn instance that is used to download all my movies",
-    "Image": "localservers/qbittorrentvpn/menu.png"
+    "Image": "localservers/qbittorrentvpn/menu.png",
+    "Icon": "localservers/qbittorrentvpn/menu.png",
+    "Description": "qbittorrentvpn downloader"
   },
   {
     "Name": "Torrents-Tracker",
     "Link": "http://10.0.0.111:7070/tracker/",
-    "Icon": "localservers/tracker/bittorrent.ico",
-    "Description": "Torrents Tracker tool - To search movies",
-    "Image": "localservers/tracker/menu.png"
+    "Image": "localservers/qbittorrentvpn/menu.png",
+    "Icon": "localservers/qbittorrentvpn/menu.png",
+    "Description": "Torrents Tracker tool - To search movies"
+  },
+  {
+    "Name": "Portainer",
+    "Link": "https://mini:9443/#!/auth",
+    "Image": "localservers/Portainer/menu.png",
+    "Icon": "localservers/Portainer/menu.png",
+    "Description": "Portainer"
+  },
+  {
+    "Name": "Grafana",
+    "Link": "http://10.0.0.111:3000/login",
+    "Image": "localservers/grafana/menu.png",
+    "Icon": "localservers/grafana/menu.png",
+    "Description": "grafana"
   }
 ]
