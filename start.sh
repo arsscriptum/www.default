@@ -1,4 +1,4 @@
 #!/bin/bash
 
 
-docker run -p 88:88 -itd binwiederhier/ntfy serve
+docker run -p 80:80 -itd binwiederhier/ntfy serve
