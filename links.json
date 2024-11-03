@@ -9,15 +9,15 @@
   {
     "Name": "Torrents-Tracker",
     "Link": "http://10.0.0.111:7070/tracker/",
-    "Image": "localservers/qbittorrentvpn/menu.png",
-    "Icon": "localservers/qbittorrentvpn/menu.png",
+    "Image": "localservers/tracker/menu.png",
+    "Icon": "localservers/tracker/menu.png",
     "Description": "Torrents Tracker tool - To search movies"
   },
   {
     "Name": "Portainer",
     "Link": "https://mini:9443/#!/auth",
-    "Image": "localservers/Portainer/menu.png",
-    "Icon": "localservers/Portainer/menu.png",
+    "Image": "localservers/portainer/menu.png",
+    "Icon": "localservers/portainer/menu.png",
     "Description": "Portainer"
   },
   {
