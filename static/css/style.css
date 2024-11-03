@@ -1,0 +1,1030 @@
+/*
+** ************************************************
+**    GLOBAL VARIABLES
+** ************************************************
+*/
+:root {
+    --main-bg-color: rgb(24, 12, 5);
+    --primary-fontcolor: #333;
+    --navbar-mainfont: "Bungee Spice", sans-serif;
+    --navbar-barcodefont: "Libre Barcode 39 Text", system-ui;
+    --primary-fontweight: 400;
+    --primary-fontstyle: normal;
+    --table-fontfamily: 'Baumans Regular';
+    --primary-fontfamily: 'Revalia Regular';
+    --secondary-fontfamily: 'Orbitron Medium';
+    --simple-fontfamily: 'Rajdhani Bold';;
+    --secondary-fontweight: 400;
+    --secondary-fontstyle: normal;    
+    --background-image-url: url("/static/img/torrents-tracker-bg-r.png");
+    --primary-buttoncolor: rgb(234, 134, 0);
+    --secondary-buttoncolor: rgb(234, 134, 0);
+    --primary-bordersettings: 1px solid rgb(225, 225, 50);
+    --primary-shadowsettings: 0 0 5px rgba(225, 225, 50, 1);    
+    --primary-textcolor: #fff;
+    --textarea-color: #aaa;
+    --table-bgcolor: #333333;
+    --table-fgcolor: rgb(234, 134, 0);
+    --secondary-bg-color:  #555555;
+    --secondary-bordersettings: 2px solid rgb(225, 125, 50);
+    --footer-bordersettings-bottom: 1px solid rgb(225, 125, 50);
+    --footer-bordersettings-top: 2px solid rgb(225, 125, 50);
+    --footer-textcolor: #888;
+    --footer-bg-color: rgb(24, 12, 5);
+    --button-radius: 7px;
+    --button-padding: 3px;
+    --button-translate: translateY(10px);
+    --button-radius-small: 3px;
+    --button-padding-small: 1px;    
+    --button-padding-small: 5px 20px;
+    --button-radius-medium: 12px;
+    --button-padding-medium: 4px;    
+    --button-padding-medium: 8px 40px;    
+}
+
+/*
+** ************************************************
+**    FONTS SECTION
+** ************************************************
+*/
+  
+.libre-barcode-39-text-regular {
+    font-family: "Libre Barcode 39 Text", "Bungee Spice";
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .acme-regular {
+    font-family: "Acme", "Bungee Spice";
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+  }
+
+  .text-warning {
+    font-optical-sizing: auto;
+    font-style: bold;
+  }
+
+  .text-regular {
+    font-optical-sizing: auto;
+    font-style: normal;
+  }
+
+  .text-readable {
+    font-family: "Revalia Regular";
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+  }
+
+  .text-privacy {
+    font-family: "Acme Regular";
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+  }
+
+  .data-regular {
+    font-family: var(table-fontfamily);
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+  }
+
+  .data-simple {
+    font-family: var(simple-fontfamily);
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+  }
+
+  .maintext-regular {
+    font-family: 'Wallpoet Regular';
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+  }
+
+  .audiowide-regular {
+    font-family: "Audiowide", "Bungee Spice";
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+  }
+
+  .bungee-spice-regular {
+    font-family: "Bungee Spice", "Bungee Spice";
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+  }
+  
+  .orbitron-normaltext {
+    font-family: "Orbitron", "Bungee Spice";
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+  }
+
+  .orbitron-lighttext {
+    font-family: "Orbitron", "Bungee Spice";
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+  }
+  
+  .orbitron-semiboldtext {
+    font-family: "Orbitron", "Bungee Spice";
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  .orbitron-boldtext {
+    font-family: "Orbitron","Bungee Spice";
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  .wallpoet-regular {
+    font-family: "Wallpoet", "Bungee Spice";
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .silkscreen-regular {
+    font-family: "Silkscreen", "Bungee Spice";
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .bungee-tint-regular {
+    font-family: "Bungee Tint", "Bungee Spice";
+    font-weight: 400;
+    font-style: normal;
+  }
+  
+  .silkscreen-regular {
+    font-family: "Silkscreen", "Bungee Spice";
+    font-weight: 400;
+    font-style: normal;
+  }
+
+ .kalnia-glaze-medium {
+    font-family: "Kalnia Glaze Medium", "Bungee Spice";
+    font-weight: 400;
+    font-style: normal;
+ }
+
+ .ipaddress-normaltext {
+    font-family: "Bungee Tint", "Bungee Spice";
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+  }
+
+  
+.copyrights {
+    font-family: 'TradeWinds Regular';
+}
+
+.footer-version {
+    font-family: 'TradeWinds Regular';
+    color: rgb(234, 134, 0);
+}
+
+.footer-revision {
+    font-family: 'TradeWinds Regular';
+}
+  
+
+.footer-section {
+    margin: auto;
+    font-family: 'TradeWinds Regular';
+}
+
+.footer-section, 
+.footer-section p, 
+.footer-section span, 
+.footer-section div, 
+.footer-section ul, 
+.footer-section li {
+    font-family: 'TradeWinds Regular', sans-serif; /* Apply Baumans Regular to common text elements explicitly */
+    font-weight: 200;
+}
+
+
+.footer-test {
+    font-family: "Silkscreen", "Bungee Spice";
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+.footer-section h1 {
+    font-family: 'TradeWinds Regular', sans-serif; /* Adding a fallback font */
+    font-size: 0.9rem;
+    font-style: normal;  
+}
+
+.footer-section h2 {
+    font-family: 'TradeWinds Regular', sans-serif; /* Adding a fallback font */
+    font-size: 0.8rem;
+    font-style: normal;  
+}
+
+
+
+
+* {
+    box-sizing: border-box;    
+    margin: 0;
+    padding: 0;
+    background-color: var(--main-bg-color);
+    color: var(--primary-fontcolor);
+    font-family: var(--primary-fontfamily);
+    font-weight: var(--primary-fontweight);  
+}
+
+.navbar-main {
+    background-color: var(--main-bg-color);
+    border-bottom: var(--secondary-bordersettings);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.container__wrapper {
+    background-color: rgb(23, 23, 23);
+    background-image: var(--background-image-url);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+
+body {  
+    background-color: var(--main-bg-color)  ;;
+}
+
+html, body {
+    height: 100%; /* Ensure the full height is used */
+    margin: 0;
+    padding: 0;
+}
+
+.container__wrapper {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    flex: 1; /* Allows the main content to take up the available space */
+}
+
+
+.navbar-main-list__container {
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;   
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    height: 100%;
+    width: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 8px 0 rgba(68, 66, 66, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    background-color: #171717;
+    transition: all ease-in 0.5s;
+    z-index: 5;      
+}
+
+#menu-bar {
+    font-size: 1.6rem;
+    color: var(--primary-textcolor);
+    display: none;
+    cursor: pointer;
+    position: absolute;
+    left: 2%;   
+}
+
+.navbar-main ul a {
+    position: relative;
+}
+
+.navbar-main ul a:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-buttoncolor);
+    visibility: hidden;
+    transform: scaleX(0);
+    transition: all 0.5s ease-in-out;
+}
+
+.navbar-main ul a:hover:before {
+    visibility: visible;
+    transform: scaleX(1);
+}
+
+.dropdown-menu-item a {
+    margin: 20px ;
+    padding: 5px;
+    color: var(--primary-textcolor);
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+.dropdown-menu-item a {
+    margin-top: 5px ;
+}
+
+#close-menu {
+    cursor: pointer;
+    position: absolute;
+    font-size: 1.4rem;
+    right: 3%;
+    top: 1%;
+    color: var(--primary-textcolor);
+}
+
+.navbar-main .navbar-main__brand {
+    font-family: var(--navbar-mainfont);
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.8rem;
+}
+
+.navbar-main .navbar-main__brand:hover {
+    color: var(--primary-textcolor);
+}
+
+.navbar-main .headline {
+    color: var(--primary-textcolor);
+    margin: 10px;
+    font-family: var(--navbar-barcodefont);
+    font-weight: 400;
+    font-size: 1.8rem;
+    font-style: normal;
+}
+
+.navbar-main-list__container li {
+    display: inline;
+    padding: 20px;
+
+}
+
+.navbar-main-list__container li a {
+    color: var(--primary-textcolor);
+    text-decoration: none ;
+}
+
+.navbar-main__brand {
+    margin-left: auto;
+    margin-left: 1.5rem;
+    font-size: 1.3rem;
+    color: var(--primary-textcolor);
+    text-decoration: none ;
+    font-family: var(--primary-fontfamily);
+    font-weight: var(--primary-fontweight);
+    font-style: var(--primary-fontstyle);
+}
+
+.site__wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    width: 100%;
+    flex-direction: column;
+}
+
+.site__wrapper_2cols {
+    display: flex;
+    justify-content: center;
+    align-items: top;
+    height: auto;
+    width: 100%;
+}
+
+
+#informations-square, #table-square {
+    width: 50%; /* Each section takes up half the screen width */
+    padding: 20px; /* Add padding for aesthetics */
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+#informations-square {
+    background-color: var(--main-bg-color);
+}
+
+#table-square {
+    background-color: var(--main-bg-color);
+}
+
+form {
+    width: 100%;   
+}
+
+.form-group {     
+    display: flex;
+    width: 100%;
+}
+
+.form-group-config {     
+    font-size: 0.6rem;
+    color: var(--primary-textcolor);
+    text-decoration: none ;
+    font-family: var(--simple-fontfamily);
+    font-weight: var(--primary-fontweight);
+    font-style: var(--primary-fontstyle);   
+}
+
+
+
+
+.ipinfo-table {
+    width: 80%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    color: var(--table-fgcolor);
+    background-color: var(--table-bgcolor);
+}
+
+.ipinfo-table, .ipinfo-th, .ipinfo-td {
+    border: 1px solid #ddd;
+    color: var(--table-fgcolor);
+    background-color: var(--table-bgcolor);   
+    font-family: var(--table-fontfamily);
+    font-weight: 400;
+    font-size: 0.8rem;
+    font-style: normal;     
+}
+
+.ipinfo-th, .ipinfo-td {
+    padding: 8px;
+    text-align: left;
+    color: var(--table-fgcolor);
+    background-color: var(--table-bgcolor);    
+}
+
+.ipinfo-th {
+    color: var(--table-fgcolor);
+    background-color: var(--table-bgcolor);
+}
+
+.configinput-box__input {
+    border: none;
+    border-top-left-radius: var(--button-radius-small);
+    border-bottom-left-radius: var(--button-radius-small);
+    padding: var(--button-padding-small);
+    border: 1px solid rgb(43, 40, 40);
+    width: 60%;
+    outline: none;
+}
+
+.configinput-box__input:focus {
+    box-shadow: var(--primary-shadowsettings);
+    border: var(--primary-bordersettings);
+    font-size: 0.8rem;
+    color: var(--primary-textcolor);
+    text-decoration: none ;
+    font-family: var(--simple-fontfamily);
+    font-weight: var(--primary-fontweight);
+    font-style: var(--primary-fontstyle);     
+}
+
+.configinput-box__button {
+    border: none;
+    padding: var(--button-padding-small);
+    background-color: var(--primary-buttoncolor);
+    color: var(--primary-textcolor);
+    border-top-right-radius: var(--button-radius-small);
+    border-bottom-right-radius: var(--button-radius-small);
+    border-top-left-radius: var(--button-radius-small);
+    border-bottom-left-radius: var(--button-radius-small);
+}
+
+.configinput-box__button:hover {
+    background-color: var(--primary-buttoncolor);
+}
+
+
+.search-box__input {
+    border: none;
+    border-top-left-radius: var(--button-radius-small);
+    border-bottom-left-radius: var(--button-radius-small);
+    padding: 15px 40px;
+    border: 1px solid rgb(43, 40, 40);
+    width: 80%;
+    outline: none; 
+    color: var(--primary-textcolor);
+    text-decoration: none ;
+    font-family: var(--primary-fontfamily);
+    font-weight: var(--primary-fontweight);
+    font-style: var(--primary-fontstyle);     
+}
+
+.search-box__input:focus {
+    box-shadow: var(--primary-shadowsettings);
+    border: var(--primary-bordersettings);
+    
+    color: var(--primary-textcolor);
+    text-decoration: none ;
+    font-family: var(--primary-fontfamily);
+    font-weight: var(--primary-fontweight);
+    font-style: var(--primary-fontstyle);     
+}
+
+.search-box__button {
+    border: none;
+    padding: 15px 40px;
+    background-color: var(--primary-buttoncolor);
+    color: var(--primary-textcolor);
+    border-top-right-radius: var(--button-radius);
+    border-bottom-right-radius: var(--button-radius);
+    border-top-left-radius: var(--button-radius);
+    border-bottom-left-radius: var(--button-radius);
+}
+
+.search-box__button:hover {
+    background-color: var(--primary-buttoncolor);
+}
+
+.vpnconnect-box__button {
+    border: none;
+    padding: var(--button-padding-medium);
+    background-color: var(--primary-buttoncolor);
+    color: var(--primary-textcolor);
+    border-top-right-radius: var(--button-radius-medium);
+    border-bottom-right-radius: var(--button-radius-medium);
+    border-top-left-radius: var(--button-radius-medium);
+    border-bottom-left-radius: var(--button-radius-medium);
+}
+
+.half-screen-right {
+    width: 100vw;  /* 50% of the viewport width */
+    position: absolute;
+    right: 0;     /* Aligns the element to the right side */
+    top: 2500;       /* Optional: You can adjust the top position if needed */
+  }
+
+
+.w-100 {
+    width: 100%;      
+}
+
+.w-80 {
+    width: 80%;      
+}
+
+.w-60 {
+    width: 60%;      
+}
+
+.w-50 {
+    width: 60%;      
+}
+
+.w-40 {
+    width: 40%;      
+}
+
+.popular-categories__container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.popular-categories__heading {
+    color: var(--primary-buttoncolor);
+}
+
+.popular-categories__container .popular-categories__item {
+    text-decoration: none ;
+    background-color: var(--primary-buttoncolor);
+    padding: var(--button-padding);
+    color: var(--primary-textcolor);
+    margin: 6px;
+    border-radius: var(--button-radius);
+    transition: all 0.3s ease;
+}
+
+.popular-categories__container .popular-categories__item:hover {
+    transform: var(--button-translate);
+    background-color: var(--secondary-buttoncolor);
+}
+
+._table thead {
+    background-color: rgb(43, 40, 40);
+    color: var(--primary-textcolor);
+}
+
+._table td {
+    color: var(--primary-textcolor);
+}
+
+.magnet-link__button {
+    background-color: var(--primary-buttoncolor);
+    padding: 5px;
+    color: var(--primary-textcolor);
+    margin: 10px;
+    text-decoration: none;
+    transition: 0.4s;
+}
+
+.magnet-link__button:hover {
+    color: var(--primary-textcolor);
+    border-radius: 4px;
+    background-color: var(--primary-buttoncolor);
+}
+
+    /* Flexbox container to align label and icon horizontally */
+.label-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  width: 60%;
+}
+
+/* Adjust the tooltip icon to be on the right of the label */
+.tooltip-icon {
+  width: 18px;
+  height: 18px;
+  text-align: center;
+  color: #ffc107; /* yellowish color for the icon */
+  font-weight: bold;
+  font-size: 0.8rem;
+  border-radius: 50%;
+  background-color: #333;
+  cursor: pointer;
+  position: relative;
+}
+
+
+
+
+/* Tooltip hover effect */
+.tooltip-icon:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 5px;
+  font-size: 12px;
+  border-radius: 3px;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+/* Adjust the spacing around the label and icon */
+.text-white {
+  margin-right: 10px;
+  font-size: 0.9rem;
+}
+
+.form-group-config {
+  margin-bottom: 20px;
+}
+
+
+/*
+**
+** MEDIA
+**
+*/
+
+@media screen and (max-width:601px) {
+    #menu-bar {
+        display: none;
+    }
+}
+
+@media screen and (max-width:600px) {
+    .container {
+        font-size: 0.9rem;
+    }
+
+    #menu-bar {
+        display: block;
+    }
+
+    .navbar-main-list__container {
+        display: none;
+    }
+
+    .navbar-main {
+        height: 80px;
+    }
+
+    .games-view__container .card-img img {
+        max-width: 320px ;
+    }
+
+    .games-view__container {
+        max-width: 340px ;
+        margin: auto;
+        margin-top: 10px ;
+    }
+
+    .games_post_single {
+        width: 90% ;
+    }
+
+    .games_post img {
+        width: 320px;
+    }
+
+    .all_movies_post {
+        padding: 3px ;
+    }
+
+    .all_movies_post h5,
+    h6 {
+        font-size: 0.8rem ;
+    }
+
+    .download-button {
+        background-color: var(--primary-buttoncolor);
+        color: var(--primary-textcolor);
+        padding: 5px;
+        font-size: 0.8rem ;
+    }
+
+    .all_movies_post img {
+        width: 120px ;
+    }
+
+    .form_movies {
+        width: 95% ;
+    }
+
+    .pagination__container {
+        justify-content: start;
+        font-size: 0.8rem ;
+        flex-wrap: wrap ;
+    }
+
+    .main_paginate {
+        max-width: 350px ;
+        display: flex ;
+        flex-wrap: wrap;
+    }
+}
+
+
+/** games page **/
+.card {
+    background-color: #171717 ;
+    border: var(--secondary-bordersettings) ;;
+    margin: 10px;
+}
+
+.download-button {
+    background-color: var(--primary-buttoncolor);
+    color: var(--primary-textcolor);
+    padding: 10px 15px;
+    transition: 0.3s all ease;
+    border: none;
+    text-decoration: none;    
+}
+
+.download-button:hover {
+    background-color: var(--primary-buttoncolor);
+    color: var(--primary-textcolor);    
+}
+
+.games-view__container .card-img img {
+    max-width: 450px;
+    max-height: 220px;
+    transition: all 0.4s ease-in;
+}
+
+.games-view__container .card-img img:hover {
+    transform: scale(1.1);
+}
+
+
+.pagination__container {
+    display: flex;
+    justify-content: center;   
+}
+
+
+
+/** Games single post **/
+.games_post_single img {
+    max-width: 440px ;
+}
+
+.games_post {
+    max-width: 100% ;
+}
+
+.page-link {
+    background-color: #333333 ;
+    border: 1px solid #171717 ;
+    var(--primary-textcolor);
+}
+
+#active_page {
+    background-color: #7c3a00 ;   
+}
+
+.search-form {
+    background-color: #333333 ;
+    border: 1px solid #171717 ;
+    color: var(--primary-textcolor);
+}
+
+
+/** movies section **/
+.all_movies_post img {
+    width: 150px;
+    height: 180px;
+}
+
+.all_movies_img {
+    height: 190px;
+}
+
+.card-header {
+    height: 60px ;
+}
+
+.all_movies_img img {
+    max-width: 450px;
+    max-height: 220px;
+    transition: all 0.4s ease-in;
+}
+
+.all_movies_img img:hover {
+    transform: scale(1.1);
+}
+
+/** movie page **/
+.form_movies {
+    margin: auto;
+    width: 60%;
+}
+
+.w-100-footer {
+    width: 100%;    
+    height: 80px;  
+    max-height: 80px;  
+    margin-top: auto;
+}
+
+/*Footer styling*/
+footer {
+    position: fixed; /* Fixes the footer at the bottom of the viewport */
+    left: 0;
+    z-index: 1000; /* Ensures the footer stays above other content */
+    right: 0;
+    bottom: 0;
+    border-top: var(--footer-bordersettings-top);
+     /*border-bottom: var(--footer-bordersettings-bottom);*/
+    background-color: var(--footer-bg-color);
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: auto; /* Pushes the footer to the bottom */
+    margin-bottom: 35px ;
+}
+
+footer small {
+    margin: auto;
+    color: var(--footer-textcolor);
+    font-style: italic; 
+}
+
+footer .follow-links {
+    margin: auto;
+    color: var(--footer-textcolor);
+}
+
+footer .follow-links a {
+    text-decoration: none;
+    color: var(--footer-textcolor);
+    transition: 0.3s ease-in all;
+}
+
+footer .follow-links a:hover {
+    color: var(--footer-textcolor);
+}
+
+
+/** contact form **/
+
+.contact_form {
+    color: var(--primary-textcolor);
+    width: 60%;
+}
+
+.contact_form input {
+    background-color: var(--secondary-bg-color);
+    border: var(--secondary-bordersettings);
+    color: var(--primary-textcolor);
+}
+
+.contact_form input:focus {
+    background-color: var(--secondary-bg-color);
+    border: var(--secondary-bordersettings);
+    box-shadow: none ;
+    color: var(--primary-textcolor);
+}
+
+.contact_form textarea {
+    background-color: var(--secondary-bg-color);
+    border: var(--secondary-bordersettings);
+    color: var(--primary-textcolor);
+    width: 500px;
+    height: 200px;
+}
+
+.contact_form textarea:focus {
+    background-color: var(--secondary-bg-color);
+    border: var(--secondary-bordersettings);
+    box-shadow: none ;
+    color: var(--textarea-color);
+}
+
+.contact_form .from-group {
+    margin: 30px 0;
+}
+
+.contact_form_button {
+    padding: 10px 25px;
+    color: var(--primary-textcolor);
+    background-color: var(--primary-buttoncolor);
+    border: none;
+    width: 200px;
+    transition: 0.4s all ease;
+}
+
+
+.contact_form button:hover {
+    background-color: var(--primary-buttoncolor);
+}
+
+.site__wrapper_privacy {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-height: 70%;
+    height: 70%;
+    width: 100%;
+    flex-direction: column;
+}
+
+.privacy-section {
+    margin: 30px 0;
+    margin-bottom: 5%;
+    font-size: 1.0rem;
+    max-height: 70%;
+    overflow-y: auto; /* Adds vertical scrollbar if content exceeds max-height */
+    font-family: "Acme Regular";
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+    padding-right: 15px; /* Adds padding to prevent text from being obscured by the scrollbar */
+}
+
+
+.privacy-section, 
+.privacy-section p, 
+.privacy-section span, 
+.privacy-section div, 
+.privacy-section ul, 
+.privacy-section li {
+    font-family: "Acme Regular";
+    font-weight: 200;
+}
+
+.privacy-section h1 {
+    font-family: "Acme Regular";
+    font-size: 1.2rem;
+    font-style: normal;  
+}
+
+.privacy-section h2 {
+    font-family: "Acme Regular"; /* Adding a fallback font */
+    font-size: 1.3rem;
+    font-style: normal;  
+}

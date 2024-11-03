@@ -1,0 +1,206 @@
+@font-face {
+  font-family: 'Acme Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Acme-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: "Bungee Outline";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/BungeeOutline-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Bungee Spice";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/BungeeSpice-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Acme";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/Acme-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Bungee Tint";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/BungeeTint-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Bungee Shade";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/BungeeShade-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/Silkscreen-Regular.ttf") format('truetype');
+}
+
+@font-face {
+  font-family: "Bungee Tint";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/BungeeTint-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Libre Barcode 39 Text";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/LibreBarcode39Text-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Trade Winds";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/TradeWinds-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Honk";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/Honk-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Tomorrow";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/Tomorrow-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Audiowide";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/Audiowide-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Wallpoet";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/Wallpoet-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Kalnia Glaze Medium";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/KalniaGlaze-Medium.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: 'TradeWinds Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/TradeWinds-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Revalia Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Revalia-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'sector 017';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/sector_017.ttf') format('truetype');
+}
+
+
+@font-face {
+  font-family: 'Audiowide Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Audiowide-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Michroma';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Michroma.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit Thin';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-Thin.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Baumans Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Baumans-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Jura DemiBold';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Jura-DemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Wallpoet Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Wallpoet-Regular.ttf') format('truetype');
+}
+

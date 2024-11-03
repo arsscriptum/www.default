@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block about_page %}
+<div class="container-fluid container__wrapper">
+    <div class="container">
+        <div class="site__wrapper_2cols">
+          <div class="m-100 mt-3" id="informations-square">
+            <h5 class="text-warning data-regular">About Torrents-Tracker Application</h5>
+            <p class="text-white">Torrents-Tracker is Django-based application...</p>
+          </div>
+
+          <div class="m-100 mt-3" id="table-square">
+            <h5><small class="text-warning data-regular">Current External IP Address: </small><small class="ipaddress-normaltext">{{ external_ip }}</small></h5>
+            <table class="ipinfo-table">
+                <tr class="ipinfo-tr">
+                    <th class="ipinfo-th">Field</th>
+                    <th class="ipinfo-th">Value</th>
+                </tr>
+                <tr class="ipinfo-tr">
+                    <td class="ipinfo-th">IP Address</td>
+                    <td class="ipinfo-th">{{ ip_info.ip }}</td>
+                </tr>
+                <tr class="ipinfo-tr">
+                    <td class="ipinfo-th">Hostname</td>
+                    <td class="ipinfo-th">{{ ip_info.hostname }}</td>
+                </tr>
+                <tr class="ipinfo-tr">
+                    <td class="ipinfo-th">City</td>
+                    <td class="ipinfo-th">{{ ip_info.city }}</td>
+                </tr>
+                <tr class="ipinfo-tr">
+                    <td class="ipinfo-th">Region</td>
+                    <td class="ipinfo-th">{{ ip_info.region }}</td>
+                </tr>
+                <tr class="ipinfo-tr">
+                    <td class="ipinfo-th">Country</td>
+                    <td class="ipinfo-th">{{ ip_info.country }}</td>
+                </tr>
+                <tr class="ipinfo-tr">
+                    <td class="ipinfo-th">Location</td>
+                    <td class="ipinfo-th">{{ ip_info.loc }}</td>
+                </tr>
+                <tr class="ipinfo-tr">
+                    <td class="ipinfo-th">Organization</td>
+                    <td class="ipinfo-th">{{ ip_info.org }}</td>
+                </tr>
+                <tr class="ipinfo-tr">
+                    <td class="ipinfo-th">Postal Code</td>
+                    <td class="ipinfo-th">{{ ip_info.postal }}</td>
+                </tr>
+                <tr class="ipinfo-tr">
+                    <td class="ipinfo-th">Timezone</td>
+                    <td class="ipinfo-th">{{ ip_info.timezone }}</td>
+                </tr>
+                </table>
+          </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,664 @@
+@font-face {
+  font-family: 'Acme Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Acme-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: "Bungee Outline";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/BungeeOutline-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Bungee Spice";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/BungeeSpice-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Acme";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/Acme-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Bungee Tint";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/BungeeTint-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Bungee Shade";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/BungeeShade-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/Silkscreen-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Libre Barcode 39 Text";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/LibreBarcode39Text-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Trade Winds";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/TradeWinds-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Honk";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/Honk-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Tomorrow";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/Tomorrow-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Audiowide";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/Audiowide-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Wallpoet";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/Wallpoet-Regular.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: "Kalnia Glaze Medium";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/static/fonts/KalniaGlaze-Medium.ttf") format('truetype');
+}
+
+
+@font-face {
+  font-family: 'TradeWinds Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/TradeWinds-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Revalia Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Revalia-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'sector 017';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/sector_017.ttf') format('truetype');
+}
+
+
+@font-face {
+  font-family: 'Audiowide Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Audiowide-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Baumans Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Baumans-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Jura DemiBold';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Jura-DemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Wallpoet Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Wallpoet-Regular.ttf') format('truetype');
+}
+
+
+
+@font-face {
+  font-family: 'Audiowide Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Audiowide-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Baumans Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Baumans-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'BungeeOutline Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/BungeeOutline-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'BungeeShade Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/BungeeShade-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'BungeeSpice Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/BungeeSpice-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'BungeeTint Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/BungeeTint-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'ExpletusSans Bold';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/ExpletusSans-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'ExpletusSans BoldItalic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/ExpletusSans-BoldItalic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'ExpletusSans Italic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/ExpletusSans-Italic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'ExpletusSans Medium';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/ExpletusSans-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'ExpletusSans MediumItalic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/ExpletusSans-MediumItalic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'ExpletusSans Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/ExpletusSans-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'ExpletusSans SemiBold';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/ExpletusSans-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'ExpletusSans SemiBoldItalic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/ExpletusSans-SemiBoldItalic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Honk Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Honk-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Jura DemiBold';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Jura-DemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Jura Light';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Jura-Light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Jura Medium';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Jura-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Jura Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Jura-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'KalniaGlaze Medium';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/KalniaGlaze-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit Black';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-Black.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit BlackItalic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-BlackItalic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit Bold';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit BoldItalic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-BoldItalic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit ExtraBold';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-ExtraBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit ExtraBoldItalic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-ExtraBoldItalic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit ExtraLight';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-ExtraLight.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit ExtraLightItalic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-ExtraLightItalic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit Italic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-Italic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit Light';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-Light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit LightItalic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-LightItalic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit Medium';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit MediumItalic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-MediumItalic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit SemiBold';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit SemiBoldItalic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-SemiBoldItalic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit Thin';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-Thin.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Kanit ThinItalic';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Kanit-ThinItalic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'LibreBarcode39Text Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/LibreBarcode39Text-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Michroma';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Michroma.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Orbitron Black';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Orbitron Black.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Orbitron Bold';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Orbitron Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Orbitron Light';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Orbitron Light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Orbitron Medium';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Orbitron Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'orbitron black webfont';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/orbitron-black-webfont.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'orbitron bold webfont';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/orbitron-bold-webfont.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'orbitron light webfont';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/orbitron-light-webfont.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'orbitron medium webfont';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/orbitron-medium-webfont.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Rajdhani Bold';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Rajdhani-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Rajdhani Light';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Rajdhani-Light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Rajdhani Medium';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Rajdhani-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Rajdhani Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Rajdhani-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Rajdhani SemiBold';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Rajdhani-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Revalia Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Revalia-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'sector 017';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/sector_017.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Silkscreen Bold';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Silkscreen-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Silkscreen Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Silkscreen-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Tomorrow Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Tomorrow-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'TradeWinds Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/TradeWinds-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Wallpoet Regular';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('/static/fonts/Wallpoet-Regular.ttf') format('truetype');
+}
+

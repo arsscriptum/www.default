@@ -1,0 +1,16 @@
+[
+  {
+    "Name": "QBittorrentVPN",
+    "Link": "http://10.0.0.111:8080/",
+    "Icon": "localservers/qbittorrentvpn/bittorrent.ico",
+    "Description": "A local qbittorrentvpn instance that is used to download all my movies",
+    "Image": "localservers/qbittorrentvpn/menu.png"
+  },
+  {
+    "Name": "Torrents-Tracker",
+    "Link": "http://10.0.0.111:7070/tracker/",
+    "Icon": "localservers/tracker/bittorrent.ico",
+    "Description": "Torrents Tracker tool - To search movies",
+    "Image": "localservers/tracker/menu.png"
+  }
+]
