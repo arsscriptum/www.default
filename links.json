@@ -18,13 +18,20 @@
     "Link": "https://mini:9443/#!/auth",
     "Image": "localservers/portainer/menu.png",
     "Icon": "localservers/portainer/menu.png",
-    "Description": "Portainer"
+    "Description": "Portainer is your container management software to deploy, troubleshoot, and secure applications across cloud, datacenter, and Industrial IoT use cases."
   },
   {
     "Name": "Grafana",
     "Link": "http://10.0.0.111:3000/login",
     "Image": "localservers/grafana/menu.png",
     "Icon": "localservers/grafana/menu.png",
-    "Description": "grafana"
+    "Description": "Grafana is a multi-platform open source analytics and interactive visualization web application. It can produce charts, graphs, and alerts for the web when connected to supported data source"
+  },
+  {
+    "Name": "Adguard",
+    "Link": "http://beta/#",
+    "Image": "localservers/adguard/menu.png",
+    "Icon": "localservers/adguard/menu1.png",
+    "Description": "AdGuard is an ad blocking service for Microsoft Windows, Linux, MacOS, Android and iOS."
   }
 ]
