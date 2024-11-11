@@ -22,7 +22,7 @@
   },
   {
     "Name": "Grafana",
-    "Link": "http://10.0.0.111:3000/login",
+    "Link": "http://10.0.0.111:3000/d/xfpJB9FGz/node-exporter-dashboard-en-20201010-starsl-cn?var-interval=30s&from=now-12h&to=now&timezone=browser&var-origin_prometheus=&var-job=node-exporter&var-hostname=gamma&var-node=10.0.0.105:9100&var-device=$__all&var-maxmount=%2Fhost%2Fmnt%2Fexternal&var-show_hostname=gamma&var-total=3&refresh=15s",
     "Image": "localservers/grafana/menu.png",
     "Icon": "localservers/grafana/menu.png",
     "Description": "Grafana is a multi-platform open source analytics and interactive visualization web application. It can produce charts, graphs, and alerts for the web when connected to supported data source"
