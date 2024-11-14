@@ -9,7 +9,7 @@
     <title>Links</title>
     <style>
         body {
-            background-image: url('static/img/brickwall.jpg');
+            background-image: url('static/img/brickwall_darker.jpg');
             background-size: cover;
             background-repeat: no-repeat;
             display: flex;
@@ -23,10 +23,10 @@
         h1 {
             text-align: center;
             margin-top: 20px;
-            font-size: 2em;
+            font-size: 5em;
             color: #333;
     font-family: "Libre Barcode 39 Text", "Bungee Spice";
-    font-weight: 400;
+    font-weight: 600;
     font-style: normal;
             
         }
