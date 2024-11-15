@@ -43,7 +43,7 @@
   },
   {
     "Name": "WebMin - Server Management",
-    "Link": "http://mini:19999/spaces/mini/rooms/local/nodes#metrics_correlation=false&after=-900&before=0&utc=America%2FToronto&offset=-5&timezoneName=Eastern%20Time%20(US%20&modal=&modalTab=&modalParams=&selectedIntegrationCategory=deploy.operating-systems&force_play=false&local--chartName-val=menu_System-0&local-nodesView-nodeIdToGo-val=menu_Live",
+    "Link": "https://mini:10000/",
     "Image": "localservers/misc/Monitor.png",
     "Icon": "localservers/misc/Monitor.png",
     "Description": "WebMin is a web-based system administration tool for Unix-like systems (including Linux) and Windows, allowing administrators to manage various aspects of their servers from a web browser."
