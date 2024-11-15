@@ -33,5 +33,33 @@
     "Image": "localservers/adguard/menu.png",
     "Icon": "localservers/adguard/menu1.png",
     "Description": "AdGuard is an ad blocking service for Microsoft Windows, Linux, MacOS, Android and iOS."
+  },
+  {
+    "Name": "FirefoxVPN",
+    "Link": "http://mini:5800/",
+    "Image": "localservers/ffox/menu.png",
+    "Icon": "localservers/ffox/menu.png",
+    "Description": "Firefox behind a Forever VPN."
+  },
+  {
+    "Name": "WebMin - Server Management",
+    "Link": "http://mini:19999/spaces/mini/rooms/local/nodes#metrics_correlation=false&after=-900&before=0&utc=America%2FToronto&offset=-5&timezoneName=Eastern%20Time%20(US%20&modal=&modalTab=&modalParams=&selectedIntegrationCategory=deploy.operating-systems&force_play=false&local--chartName-val=menu_System-0&local-nodesView-nodeIdToGo-val=menu_Live",
+    "Image": "localservers/misc/Monitor.png",
+    "Icon": "localservers/misc/Monitor.png",
+    "Description": "WebMin is a web-based system administration tool for Unix-like systems (including Linux) and Windows, allowing administrators to manage various aspects of their servers from a web browser."
+  },
+  {
+    "Name": "Realtime Monitoring",
+    "Link": "http://mini:19999/",
+    "Image": "localservers/misc/Nuclear.png",
+    "Icon": "localservers/misc/Nuclear.png",
+    "Description": "Realtime Monitoring Dashboard"
+  },
+  {
+    "Name": "Anomalies",
+    "Link": "http://mini:19999/spaces/mini/rooms/local/dashboards/local-custom-dashboard#metrics_correlation=false&after=-900&before=0&utc=America%2FToronto&offset=-5&timezoneName=Eastern%20Time%20(US%20&modal=&modalTab=&modalParams=&selectedIntegrationCategory=deploy.operating-systems&force_play=false&local--chartName-val=menu_System-0_submenu_System-0_Compute-1&local-nodesView-nodeIdToGo-val=menu_Live&local-fn-selectedFn-arr=processes&local-fn-selectedNodeIds-arr=f7f663ce-889c-11ef-96d2-448a5bdcf63c&local-logs-selectedFn-arr=systemd-journal&local-logs-selectedNodeIds-arr=f7f663ce-889c-11ef-96d2-448a5bdcf63c",
+    "Image": "localservers/misc/Detection.png",
+    "Icon": "localservers/misc/Detection.png",
+    "Description": "Custom Dashboard for anomalies Detection"
   }
 ]
