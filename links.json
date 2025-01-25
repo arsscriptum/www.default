@@ -61,5 +61,19 @@
     "Image": "localservers/misc/Detection.png",
     "Icon": "localservers/misc/Detection.png",
     "Description": "Custom Dashboard for anomalies Detection"
+  },
+  {
+    "Name": "Helix Web Admin",
+    "Link": "http://10.0.0.1/at_a_glance.jst",
+    "Image": "localservers/misc/helix.png",
+    "Icon": "localservers/misc/helix.png",
+    "Description": "Helix Gateway > Login"
+  },
+  {
+    "Name": "External Package Download",
+    "Link": "http://10.0.0.111:81/localservers/packages/scripts.tgz",
+    "Image": "localservers/packages/main.png",
+    "Icon": "localservers/packages/main.png",
+    "Description": "SCRIPTS"
   }
 ]
