@@ -25,25 +25,24 @@
             margin-top: 20px;
             font-size: 5em;
             color: #333;
-    font-family: "Libre Barcode 39 Text", "Bungee Spice";
-    font-weight: 600;
-    font-style: normal;
-            
+            font-family: "Libre Barcode 39 Text", "Bungee Spice";
+            font-weight: 600;
+            font-style: normal;
         }
         .container {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            max-width: 1600px; /* Allows up to 4 items per line with spacing */
+            max-width: 1600px;
         }
         .item {
-    font-family: "Audiowide", "Bungee Spice";
-    font-optical-sizing: auto;
-    font-weight: 200;
-    font-style: normal;
+            font-family: "Audiowide", "Bungee Spice";
+            font-optical-sizing: auto;
+            font-weight: 200;
+            font-style: normal;
             width: 375px;
             height: 375px;
-            background-color: rgba(255, 255, 255, 0.8); /* Slightly transparent white background */
+            background-color: rgba(255, 255, 255, 0.8);
             border-radius: 8px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
             text-align: center;
@@ -68,7 +67,7 @@
             color: #555;
             margin-top: 5px;
         }
-        .status-section, .control-section {
+        .status-section {
             margin: 20px;
             padding: 20px;
             border: 1px solid #ccc;
@@ -84,98 +83,133 @@
             font-size: 16px;
             cursor: pointer;
         }
-        .headset {
-            fill: <?= htmlspecialchars($color); ?>;
-        }
     </style>
-
 </head>
 <body>
-    <!-- First Subdivision: Status Display -->
     <div class="status-section">
         <h2>Torrents-Tracker Status</h2>
-        <img src="localservers/misc/trackers-dashboard_small.png" alt="HTML5 Icon" width="450" height="450">
-        <p>Current State: <?= htmlspecialchars($state); ?></p>
+        <img src="localservers/misc/trackers-dashboard_small.png" alt="Trackers Dashboard" width="450" height="450" usemap="#image-map">
+
+        <map name="image-map">
+            <area shape="rect" coords="35,175,145,200" alt="Status" href="#" id="status-button">
+            <area shape="rect" coords="160,165,280,190" alt="Start Tracker" href="#" id="start-button">
+            <area shape="rect" coords="295,165,420,190" alt="Stop Tracker" href="#" id="stop-button">
+        </map>
+
+        <p>Current State: <?php echo htmlspecialchars($state); ?></p>
     </div>
-<h1>Links</h1>
 
-<div class="container">
-<?php
+    <h1>Links</h1>
 
-// Path to the state file
-$stateFile = '/tmp/torrents-tracker/current_state';
+    <div class="container">
+        <?php
+        $stateFile = '/tmp/torrents-tracker/current_state';
+        $state = 'unknown';
 
-// Default state
-$state = 'unknown';
-
-// Read the state from the file if it exists
-if (file_exists($stateFile)) {
-    $state = trim(file_get_contents($stateFile));
-}
-
-// Map states to colors
-$stateColors = [
-    'offline' => 'white',
-    'building' => '#5fcdfa',
-    'active' => '#006600',
-    'unknown' => 'black'
-];
-$color = $stateColors[$state] ?? 'black';
-
-// Handle button clicks
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['start'])) {
-        shell_exec('/home/gp/dev/torrents-tracker/scripts/build.sh -a -s > /tmp/torrents-tracker/start.log 2>&1 &');
-        $state = 'building'; // Assume the state changes to building
-    } elseif (isset($_POST['stop'])) {
-        shell_exec('pkill -f "build.sh"'); // Kill the script or associated process
-        $state = 'offline'; // Assume the state changes to offline
-    }
-}
-// Path to the JSON file
-$jsonFile = '/home/www/default/links.json';
-
-// Check if the file exists
-if (file_exists($jsonFile)) {
-    // Read the JSON file
-    $jsonData = file_get_contents($jsonFile);
-    // Decode JSON into an associative array
-    $links = json_decode($jsonData, true);
-
-    // Check if decoding was successful and if links are available
-    if ($links && is_array($links)) {
-        foreach ($links as $link) {
-            $name = htmlspecialchars($link['Name']);
-            $url = htmlspecialchars($link['Link']);
-            $image = htmlspecialchars($link['Image']);
-            $description = htmlspecialchars($link['Description']);
-            echo "<div class='item'>";
-            echo "<div class='item-name'>{$name}</div>";
-            echo "<a href='{$url}' target='_blank'><img src='{$image}' alt='{$name}'></a>";
-            echo "<div class='description'>{$description}</div>";
-            echo "</div>";
+        if (file_exists($stateFile)) {
+            $state = trim(file_get_contents($stateFile));
         }
-    } else {
-        echo "<p>No links found in the JSON file.</p>";
-    }
-} else {
-    echo "<p>Error: JSON file not found.</p>";
-}
-?>
 
+        $stateColors = [
+            'offline' => 'white',
+            'building' => '#5fcdfa',
+            'active' => '#006600',
+            'unknown' => 'black'
+        ];
 
-    <!-- Second Subdivision: Control Buttons -->
-    <div class="control-section">
-        <h2>Control Torrents-Tracker</h2>
-        <form method="post">
-            <div class="buttons">
-                <button type="submit" name="start">Start</button>
-                <button type="submit" name="stop">Stop</button>
-            </div>
-        </form>
+        $color = $stateColors[$state] ?? 'black';
+
+        $jsonFile = '/home/www/default/links.json';
+
+        if (file_exists($jsonFile)) {
+            $jsonData = file_get_contents($jsonFile);
+            $links = json_decode($jsonData, true);
+
+            if ($links && is_array($links)) {
+                foreach ($links as $link) {
+                    $name = htmlspecialchars($link['Name']);
+                    $url = htmlspecialchars($link['Link']);
+                    $image = htmlspecialchars($link['Image']);
+                    $description = htmlspecialchars($link['Description']);
+
+                    echo "<div class='item'>";
+                    echo "<div class='item-name'>{$name}</div>";
+                    echo "<a href='{$url}' target='_blank'><img src='{$image}' alt='{$name}'></a>";
+                    echo "<div class='description'>{$description}</div>";
+                    echo "</div>";
+                }
+            } else {
+                echo "<p>No links found in the JSON file.</p>";
+            }
+        } else {
+            echo "<p>Error: JSON file not found.</p>";
+        }
+        ?>
     </div>
 
+    <script>
+        async function sendPostRequest(action_id) {
+            const url = '/doaction.php';
 
-</div>
+            // Prepare raw URL-encoded data
+            const data = new URLSearchParams({
+                DO_ACTION: action_id,
+                sentAt: new Date().toISOString()
+            }).toString();
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: data // Send raw URL-encoded data
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                console.log('Response:', result);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+}
+        async function postData(url, data) {
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                alert(result.message);
+            } catch (error) {
+                console.error('Fetch error:', error);
+                alert('An unexpected error occurred.');
+            }
+        }
+
+        document.getElementById('start-button').addEventListener('click', (event) => {
+            event.preventDefault();
+            sendPostRequest("START");
+        });
+
+        document.getElementById('stop-button').addEventListener('click', (event) => {
+            event.preventDefault();
+            sendPostRequest("STOP");
+        });
+
+        document.getElementById('status-button').addEventListener('click', (event) => {
+            event.preventDefault();
+            sendPostRequest("GET_STATUS");
+        });
+    </script>
 </body>
 </html>
