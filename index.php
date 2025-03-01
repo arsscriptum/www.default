@@ -86,7 +86,7 @@
     </style>
 </head>
 <body>
-    <div class="status-section">
+    <!--    <div class="status-section">
         <h2>Torrents-Tracker Status</h2>
         <img src="localservers/misc/trackers-dashboard_small.png" alt="Trackers Dashboard" width="450" height="450" usemap="#image-map">
 
@@ -98,7 +98,7 @@
 
         <p>Current State: <?php echo htmlspecialchars($state); ?></p>
     </div>
-
+    -->
     <h1>Links</h1>
 
     <div class="container">
