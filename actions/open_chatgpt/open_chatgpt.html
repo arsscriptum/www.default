@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting…</title>
+    <meta http-equiv="refresh" content="4;URL='https://chatgpt.com/?model=gpt-4-1'">
+    <link rel="icon" type="image/png" href="http://mini:81/actions/open_chatgpt/favicon.ico">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            background: #000;
+        }
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+        }
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-text {
+            color: #fff;
+            font-family: monospace, Consolas, "Liberation Mono", Courier, monospace;
+            font-size: 1.2rem;
+            margin-top: 16px;
+        }
+    </style>
+    <script>
+        setTimeout(function() {
+            window.location.href = "https://chatgpt.com/?model=gpt-4-1";
+        }, 2000);
+    </script>
+</head>
+<body>
+    <div class="loader-container">
+        <img src="http://mini:81/assets/gif/loading.0009.gif" alt="Loading..." width="128" height="128">
+        <div class="loader-text">Redirecting…</div>
+    </div>
+</body>
+</html>

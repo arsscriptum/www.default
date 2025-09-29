@@ -1,0 +1,26 @@
+!
+! Title: Custom Hosts - facebook
+! Description: Filter composed from several other filters and simplified specifically to be better compatible with DNS-level ad blocking.
+! Homepage: https://github.com/arsscriptum/adguard.hostlist.compiler
+! License: GPLv3
+! Last modified: 2024-11-07T18:59:28.433Z
+!
+! Compiled by @adguard/hostlist-compiler v1.0.29
+!
+!
+! Source name: facebook.txt rules
+! Source: https://hosts.anudeep.me/mirror/facebook.txt
+!
+# Host file to block ads, tracking and more! Updated daily
+# Project home page: https://github.com/anudeepND/blacklist
+# Licence: https://github.com/anudeepND/blacklist/blob/master/LICENSE
+# Title: Anudeep's Facebook Blacklist
+# Expires: 1 days
+# Hosts contributed by Anudeep <anudeep@protonmail.com>
+# Domain count: 3,997
+# ===================================================================
+||accesdc.mouv.desjardins.com^
+||www.desjardins.com^
+||www.desjardins.ca^
+||desjardins.ca^
+||desjardins.com^
