@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MSD80 Hauptmenü – INPA Translation Cheat Sheet</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 30px 0 0 0;
+      background: #fff;
+    }
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .title {
+      text-align: right;
+      font-size: 2.4em;
+      font-weight: bold;
+      margin-bottom: 40px;
+    }
+    .subtitle {
+      font-size: 1.1em;
+      margin-bottom: 8px;
+    }
+    .address {
+      margin-bottom: 35px;
+      margin-left: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+      margin-bottom: 45px;
+    }
+    th, td {
+      font-size: 1.12em;
+      padding: 2px 6px;
+      vertical-align: middle;
+    }
+    th {
+      text-align: left;
+      font-weight: bold;
+      font-size: 1.13em;
+    }
+    .shortcut {
+      width: 90px;
+      font-family: monospace;
+      font-size: 1.1em;
+    }
+    .de {
+      font-family: 'Lucida Console', monospace;
+      font-size: 1.1em;
+    }
+    .en {
+      color: #00708A;
+      font-size: 1.1em;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .right-col {
+      text-align: right;
+      font-size: 1em;
+      padding-right: 30px;
+    }
+    .section-header {
+      margin-top: 38px;
+      font-size: 1.13em;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    .actions {
+      margin-top: 34px;
+      margin-bottom: 10px;
+      font-size: 1em;
+    }
+    .note {
+      color: #666;
+      font-size: 0.98em;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">MSD80 Hauptmenü</div>
+    <div class="address subtitle">
+      SGBD = MSD80<br>
+      sg_adr = 0x12
+    </div>
+
+    <table>
+      <tr>
+        <th class="shortcut">Shortcut</th>
+        <th class="de">German Menu</th>
+        <th class="en">English Translation</th>
+      </tr>
+      <tr>
+        <td>&lt; F1 &gt;</td>
+        <td>SGBD - Info</td>
+        <td>ECU Info</td>
+      </tr>
+      <tr>
+        <td>&lt; F2 &gt;</td>
+        <td>SG-Identifikation</td>
+        <td>Control Unit Identification</td>
+      </tr>
+      <tr>
+        <td>&lt; F3 &gt;</td>
+        <td>AnwenderInfoFeld AIF</td>
+        <td>User Info Field AIF</td>
+      </tr>
+      <tr>
+        <td>&lt; F4 &gt;</td>
+        <td>Fehlerspeicher lesen</td>
+        <td>Read Fault Memory</td>
+      </tr>
+      <tr>
+        <td>&lt; F5 &gt;</td>
+        <td>Status Analog / Digital</td>
+        <td>Analog / Digital Status</td>
+      </tr>
+      <tr>
+        <td>&lt; F6 &gt;</td>
+        <td>Stellgliedansteuerungen</td>
+        <td>Actuator Activation</td>
+      </tr>
+      <tr>
+        <td>&lt; F7 &gt;</td>
+        <td>Speicher lesen</td>
+        <td>Read Memory</td>
+      </tr>
+      <tr>
+        <td>&lt; F8 &gt;</td>
+        <td>Adaptionswerte selektiv löschen</td>
+        <td>Selectively Delete Adaptation Values</td>
+      </tr>
+  <!-- F9: Link to Additional System Diagnostics -->
+  <tr>
+    <td>
+      <a href="bandende.html" style="color:inherit; text-decoration:underline;">&lt; F9 &gt;</a>
+    </td>
+    <td>
+      <a href="bandende.html" style="color:inherit; text-decoration:underline;">Systemdiagnosen</a>
+    </td>
+    <td>
+      <a href="bandende.html" style="color:inherit; text-decoration:underline;">System Diagnostics</a>
+    </td>
+  </tr>
+      <tr>
+        <td>&lt; F10 &gt;</td>
+        <td>INPA beenden</td>
+        <td>Exit INPA</td>
+      </tr>
+    </table>
+
+    <div class="section-header">Special Functions</div>
+    <table>
+      <tr>
+        <th class="shortcut">Shortcut</th>
+        <th class="de">German Menu</th>
+        <th class="en">English Translation</th>
+      </tr>
+      <tr>
+        <td>&lt; Shift &gt; + &lt; F1 &gt;</td>
+        <td>OBD-Status über Scantool</td>
+        <td>OBD Status via Scantool</td>
+      </tr>
+      <tr>
+        <td>&lt; Shift &gt; + &lt; F3 &gt;</td>
+        <td>ADrecovery</td>
+        <td>AD Recovery</td>
+      </tr>
+      <tr>
+        <td>&lt; Shift &gt; + &lt; F10 &gt;</td>
+        <td>SLEEP Mode</td>
+        <td>SLEEP Mode</td>
+      </tr>
+    </table>
+    <div class="note">
+      <strong>Note:</strong> The F-keys and text mimic the actual INPA main menu. Use this page as a side-by-side reference for navigation and translation.
+    </div>
+  </div>
+</body>
+</html>
