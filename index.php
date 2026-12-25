@@ -216,8 +216,8 @@
                 echo "<div class='item'>";
                     
                 echo "<div>";
-                echo "<h2>Plex <span class='host'>mini</span></h2>";
-                echo "<p id='resetplex-status' class='status'>Ready</p>";
+                echo "<h2><span class='host'>Restart </span> Plex</h2>";
+                echo "<p id='resetplex-status' class='status'>press to reset</p>";
                 echo "</div>";
                 echo "<button id='btn-resetplex' class='doaction' title='Reset Plex' aria-label='Reset Plex'>&#x27F3;</button>";
                 echo "<pre id='resetplex-log' hidden aria-live='polite'></pre>";
