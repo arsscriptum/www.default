@@ -1,0 +1,171 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="static/fonts/load.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&amp;display=swap" rel="stylesheet">
+    <title>Links</title>
+    <style>
+        body {
+            background-image: url('static/img/brickwall_darker.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 5em;
+            color: #333;
+            font-family: "Libre Barcode 39 Text", "Bungee Spice";
+            font-weight: 600;
+            font-style: normal;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1600px;
+        }
+        .item {
+            font-family: "Audiowide", "Bungee Spice";
+            font-optical-sizing: auto;
+            font-weight: 200;
+            font-style: normal;
+            width: 375px;
+            height: 375px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            margin: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .item img {
+            width: 128px;
+            height: 128px;
+            cursor: pointer;
+        }
+        .item-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #333;
+        }
+        .description {
+            color: #555;
+            margin-top: 5px;
+        }
+        .status-section {
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+        .buttons {
+            margin-top: 10px;
+        }
+        .buttons button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!--    <div class="status-section">
+        <h2>Torrents-Tracker Status</h2>
+        <img src="localservers/misc/trackers-dashboard_small.png" alt="Trackers Dashboard" width="450" height="450" usemap="#image-map">
+
+        <map name="image-map">
+            <area shape="rect" coords="35,175,145,200" alt="Status" href="#" id="status-button">
+            <area shape="rect" coords="160,165,280,190" alt="Start Tracker" href="#" id="start-button">
+            <area shape="rect" coords="295,165,420,190" alt="Stop Tracker" href="#" id="stop-button">
+        </map>
+
+        <p>Current State: </p>
+    </div>
+    -->
+    <h1>Links</h1>
+
+    <div class="container">
+        <div class="item"><div class="item-name">QBittorrentVPN</div><a href="http://10.0.0.111:8080/" target="_blank"><img src="localservers/qbittorrentvpn/menu.png" alt="QBittorrentVPN"></a><div class="description">qbittorrentvpn downloader</div></div><div class="item"><div class="item-name">Torrents-Tracker</div><a href="http://10.0.0.111:7070/tracker/" target="_blank"><img src="localservers/tracker/menu.png" alt="Torrents-Tracker"></a><div class="description">Torrents Tracker tool - To search movies</div></div><div class="item"><div class="item-name">Portainer</div><a href="https://10.0.0.111:9443/#!/auth" target="_blank"><img src="localservers/portainer/menu.png" alt="Portainer"></a><div class="description">Portainer is your container management software to deploy, troubleshoot, and secure applications across cloud, datacenter, and Industrial IoT use cases.</div></div><div class="item"><div class="item-name">Grafana</div><a href="http://10.0.0.111:3000/d/xfpJB9FGz/node-exporter-dashboard-en-20201010-starsl-cn?var-interval=30s&amp;from=now-12h&amp;to=now&amp;timezone=browser&amp;var-origin_prometheus=&amp;var-job=node-exporter&amp;var-hostname=gamma&amp;var-node=10.0.0.105:9100&amp;var-device=$__all&amp;var-maxmount=%2Fhost%2Fmnt%2Fexternal&amp;var-show_hostname=gamma&amp;var-total=3&amp;refresh=15s" target="_blank"><img src="localservers/grafana/menu.png" alt="Grafana"></a><div class="description">Grafana is a multi-platform open source analytics and interactive visualization web application. It can produce charts, graphs, and alerts for the web when connected to supported data source</div></div><div class="item"><div class="item-name">Adguard</div><a href="http://10.0.0.103/#" target="_blank"><img src="localservers/adguard/menu.png" alt="Adguard"></a><div class="description">AdGuard is an ad blocking service for Microsoft Windows, Linux, MacOS, Android and iOS.</div></div><div class="item"><div class="item-name">FirefoxVPN</div><a href="http://10.0.0.111:5800/" target="_blank"><img src="localservers/ffox/menu.png" alt="FirefoxVPN"></a><div class="description">Firefox behind a Forever VPN.</div></div><div class="item"><div class="item-name">WebMin - Server Management</div><a href="https://10.0.0.111:10000/" target="_blank"><img src="localservers/misc/Monitor.png" alt="WebMin - Server Management"></a><div class="description">WebMin is a web-based system ad10.0.0.111stration tool for Unix-like systems (including Linux) and Windows, allowing ad10.0.0.111strators to manage various aspects of their servers from a web browser.</div></div><div class="item"><div class="item-name">Realtime Monitoring</div><a href="http://10.0.0.111:19999/" target="_blank"><img src="localservers/misc/Nuclear.png" alt="Realtime Monitoring"></a><div class="description">Realtime Monitoring Dashboard</div></div><div class="item"><div class="item-name">Anomalies</div><a href="http://10.0.0.111:19999/spaces/10.0.0.111/rooms/local/dashboards/local-custom-dashboard#metrics_correlation=false&amp;after=-900&amp;before=0&amp;utc=America%2FToronto&amp;offset=-5&amp;timezoneName=Eastern%20Time%20(US%20&amp;modal=&amp;modalTab=&amp;modalParams=&amp;selectedIntegrationCategory=deploy.operating-systems&amp;force_play=false&amp;local--chartName-val=menu_System-0_submenu_System-0_Compute-1&amp;local-nodesView-nodeIdToGo-val=menu_Live&amp;local-fn-selectedFn-arr=processes&amp;local-fn-selectedNodeIds-arr=f7f663ce-889c-11ef-96d2-448a5bdcf63c&amp;local-logs-selectedFn-arr=systemd-journal&amp;local-logs-selectedNodeIds-arr=f7f663ce-889c-11ef-96d2-448a5bdcf63c" target="_blank"><img src="localservers/misc/Detection.png" alt="Anomalies"></a><div class="description">Custom Dashboard for anomalies Detection</div></div><div class="item"><div class="item-name">Helix Web Admin</div><a href="http://10.0.0.1/at_a_glance.jst" target="_blank"><img src="localservers/misc/helix.png" alt="Helix Web Admin"></a><div class="description">Helix Gateway &gt; Login</div></div><div class="item"><div class="item-name">External Package Download</div><a href="http://10.0.0.111:81/localservers/packages/scripts.tgz" target="_blank"><img src="localservers/packages/main.png" alt="External Package Download"></a><div class="description">SCRIPTS</div></div><div class="item"><div class="item-name">FIND MY PHONE</div><a href="https://google.com/android/find" target="_blank"><img src="localservers/misc/where.png" alt="FIND MY PHONE"></a><div class="description">where</div></div><div class="item"><div class="item-name">10.0.0.103 AdGuard API Control</div><a href="http://10.0.0.103:8080" target="_blank"><img src="localservers/misc/api.jpg" alt="10.0.0.103 AdGuard API Control"></a><div class="description">AdGuard</div></div><div class="item"><div class="item-name">Room Video</div><a href="http://10.0.0.111:81/room.php" target="_blank"><img src="localservers/misc/room.png" alt="Room Video"></a><div class="description">Room</div></div>    </div>
+
+    <script>
+        async function sendPostRequest(action_id) {
+            const url = '/doaction.php';
+
+            // Prepare raw URL-encoded data
+            const data = new URLSearchParams({
+                DO_ACTION: action_id,
+                sentAt: new Date().toISOString()
+            }).toString();
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: data // Send raw URL-encoded data
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                console.log('Response:', result);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+}
+        async function postData(url, data) {
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                alert(result.message);
+            } catch (error) {
+                console.error('Fetch error:', error);
+                alert('An unexpected error occurred.');
+            }
+        }
+
+        document.getElementById('start-button').addEventListener('click', (event) => {
+            event.preventDefault();
+            sendPostRequest("START");
+        });
+
+        document.getElementById('stop-button').addEventListener('click', (event) => {
+            event.preventDefault();
+            sendPostRequest("STOP");
+        });
+
+        document.getElementById('status-button').addEventListener('click', (event) => {
+            event.preventDefault();
+            sendPostRequest("GET_STATUS");
+        });
+    </script>
+
+
+</body></html>

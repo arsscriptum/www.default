@@ -4,10 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="static/fonts/load.css" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#9211;</text></svg>">
+    
     <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet">
     <title>Links</title>
+    
     <style>
+
+        .new-card {
+            width: min(760px, 100%);
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .new-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
         body {
             background-image: url('static/img/brickwall_darker.jpg');
             background-size: cover;
@@ -83,7 +101,57 @@
             font-size: 16px;
             cursor: pointer;
         }
+        .normalbtn {
+            margin-top: 1px;
+        }
+        .host { color: var(--muted); font-weight: 400; }
+
+        .status { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+        .status.ok  { color: var(--ok); }
+        .status.err { color: var(--err); }
+        .status.busy { color: var(--busy); }
+
+        /* The icon */
+        .doaction {
+            flex: none;
+            width: 52px;
+            height: 52px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: #232833;
+            color: var(--fg);
+            font-size: 26px;
+            line-height: 1;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background .15s, color .15s, border-color .15s;
+        }
+        .doaction:hover:not(:disabled) { background: #2b3240; }
+        .doaction:focus-visible { outline: 2px solid #5b8cff; outline-offset: 2px; }
+        .doaction:disabled { cursor: progress; }
+        .doaction.spin { animation: spin 1s linear infinite; color: var(--busy); border-color: var(--busy); }
+        .doaction.ok   { color: var(--ok);  border-color: var(--ok); }
+        .doaction.err  { color: var(--err); border-color: var(--err); }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #resetplex-log {
+            margin: 16px 0 0;
+            padding: 12px;
+            max-height: 48vh;
+            overflow: auto;
+            background: #101217;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font: 12.5px/1.45 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #cfd4dd;
+        }
+
+
     </style>
+
 </head>
 <body>
     <!--    <div class="status-section">
@@ -126,6 +194,21 @@
             $links = json_decode($jsonData, true);
 
             if ($links && is_array($links)) {
+
+                // NEW ITEM BEFORE THE LOOP
+                ///////////////////////
+                echo "<div class='item'>";
+                    
+                echo "<div>";
+                echo "<h2>Plex <span class='host'>mini</span></h2>";
+                echo "<p id='resetplex-status' class='status'>Ready</p>";
+                echo "</div>";
+                echo "<button id='btn-resetplex' class='action' title='Reset Plex' aria-label='Reset Plex'>&#x27F3;</button>";
+                echo "</header>";
+                echo "<pre id='resetplex-log' hidden aria-live='polite'></pre>";
+                echo "</div>";
+                /////////////////////////////////////
+                   
                 foreach ($links as $link) {
                     $name = htmlspecialchars($link['Name']);
                     $url = htmlspecialchars($link['Link']);
@@ -138,6 +221,9 @@
                     echo "<div class='description'>{$description}</div>";
                     echo "</div>";
                 }
+                
+                
+                
             } else {
                 echo "<p>No links found in the JSON file.</p>";
             }
@@ -146,8 +232,118 @@
         }
         ?>
     </div>
-
+    
     <script>
+        'use strict';
+        //
+        // The reset icon: opens the SSE stream, streams resetplex.sh output into the
+        // <pre>, and reflects stop/start/ready in the button + status line.
+        //
+
+        (function () {
+            const ENDPOINT = '/api/actions/resetplex';
+            const btn = document.getElementById('btn-resetplex');
+            const log = document.getElementById('resetplex-log');
+            const status = document.getElementById('resetplex-status');
+
+            let es = null;
+
+            function setStatus(text, cls) {
+                if (!status) return;
+                status.textContent = text;
+                status.className = 'status' + (cls ? ' ' + cls : '');
+            }
+
+            function append(line) {
+                const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+                log.hidden = false;
+                log.textContent += line + '\n';
+                if (atBottom) log.scrollTop = log.scrollHeight;
+            }
+
+            function busy() {
+                btn.disabled = true;
+                btn.classList.remove('ok', 'err');
+                btn.classList.add('spin');
+                setStatus('Resetting…', 'busy');
+            }
+
+            function settle(code) {
+                btn.disabled = false;
+                btn.classList.remove('spin');
+                btn.classList.add(code === 0 ? 'ok' : 'err');
+                setStatus(code === 0 ? 'Plex is running' : 'Reset failed (exit ' + code + ')',
+                          code === 0 ? 'ok' : 'err');
+            }
+
+            function listen() {
+                busy();
+                es = new EventSource(ENDPOINT);
+
+                es.addEventListener('line', (e) => append(JSON.parse(e.data)));
+
+                es.addEventListener('done', (e) => {
+                    const code = JSON.parse(e.data).code;
+                    es.close();
+                    es = null;
+                    settle(code);
+                });
+
+                es.onerror = () => {
+                    // Transport dropped (server restart, network blip). The reset on
+                    // mini keeps going; the state endpoint tells us where it ended up.
+                    if (!es) return;
+                    es.close();
+                    es = null;
+                    setStatus('Lost the stream, checking…', 'busy');
+                    setTimeout(resync, 1500);
+                };
+            }
+
+            function resync() {
+                fetch(ENDPOINT + '/state', { cache: 'no-store' })
+                    .then((r) => r.json())
+                    .then((s) => {
+                        if (s.running) { attachRunning(s); return; }
+                        if (s.id === null) { btn.disabled = false; btn.classList.remove('spin'); setStatus('Ready'); return; }
+                        log.hidden = s.lines.length === 0;
+                        log.textContent = s.lines.join('\n') + (s.lines.length ? '\n' : '');
+                        log.scrollTop = log.scrollHeight;
+                        settle(s.code);
+                    })
+                    .catch(() => {
+                        btn.disabled = false;
+                        btn.classList.remove('spin');
+                        btn.classList.add('err');
+                        setStatus('Backend unreachable', 'err');
+                    });
+            }
+
+            function attachRunning(s) {
+                // A reset is already in flight (another tab, or this page was
+                // reloaded mid-reset): follow it instead of starting another.
+                log.textContent = '';
+                log.hidden = true;
+                listen();
+            }
+
+     
+
+            // On load, show the last run or join one in progress.
+            resync();
+        })();
+
+        document.getElementById('btn-resetplex').addEventListener('click', (event) => {
+            if (es) {
+                console.log("[server] already running");
+            };
+
+            console.log("[server] starting");
+            log.textContent = '';
+            log.hidden = true;
+            listen();
+        });
+
         async function sendPostRequest(action_id) {
             const url = '/doaction.php';
 
@@ -175,7 +371,7 @@
             } catch (error) {
                 console.error('Error:', error);
             }
-}
+        }
         async function postData(url, data) {
             try {
                 const response = await fetch(url, {
@@ -210,6 +406,12 @@
             event.preventDefault();
             sendPostRequest("GET_STATUS");
         });
+
+
+
     </script>
+
+
+
 </body>
 </html>

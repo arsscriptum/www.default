@@ -1,0 +1,6 @@
+!
+! Title: Custom Filter Local
+! Description: Custom Filter
+! Last modified: 2025-07-25 by Guillaume
+
+||165.225.212.22^

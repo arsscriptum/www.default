@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phased Array Visualizer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: sans-serif; background: #1a1a2e; color: #e0e0e0; padding: 20px; }
+  h1 { font-size: 18px; font-weight: 500; margin-bottom: 16px; color: #a0c4ff; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .ctrl-group { background: #16213e; border: 0.5px solid #334; border-radius: 8px; padding: 14px; }
+  label { font-size: 12px; color: #888; display: block; margin-bottom: 6px; }
+  input[type=range] { width: 100%; accent-color: #a0c4ff; }
+  input[type=number] { width: 100%; background: #0f3460; border: 1px solid #334; border-radius: 4px; color: #e0e0e0; padding: 6px 8px; font-size: 14px; }
+  .val { font-size: 20px; font-weight: 500; color: #a0c4ff; margin-top: 4px; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .metric { background: #16213e; border: 0.5px solid #334; border-radius: 8px; padding: 12px; text-align: center; }
+  .metric .mlabel { font-size: 11px; color: #666; margin-bottom: 4px; }
+  .metric .mval { font-size: 16px; font-weight: 500; color: #a0c4ff; }
+  .canvases { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cpanel { background: #16213e; border: 0.5px solid #334; border-radius: 8px; padding: 12px; }
+  .cpanel h2 { font-size: 13px; color: #888; margin-bottom: 10px; font-weight: 400; }
+  canvas { width: 100%; display: block; }
+  .warn { background: #2a1a1a; border: 0.5px solid #664; border-radius: 6px; padding: 10px 14px; font-size: 12px; color: #cc9; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<h1>Phased Array Beam Visualizer</h1>
+
+<div class="controls">
+  <div class="ctrl-group">
+    <label>Frequency (MHz)</label>
+    <input type="number" id="freq" value="1300" min="100" max="10000" step="100">
+    <div style="font-size:11px;color:#556;margin-top:6px;">Wavelength: <span id="wl_display">23.1 cm</span></div>
+  </div>
+  <div class="ctrl-group">
+    <label>Steering angle (degrees from boresight)</label>
+    <input type="range" id="steer" min="-60" max="60" value="0" step="1">
+    <div class="val"><span id="steer_val">0</span>°</div>
+  </div>
+  <div class="ctrl-group">
+    <label>Elements per row (NX)</label>
+    <input type="range" id="nx" min="2" max="16" value="4" step="1">
+    <div class="val"><span id="nx_val">4</span> × <span id="ny_val">4</span> = <span id="total_el">16</span> elements</div>
+  </div>
+  <div class="ctrl-group">
+    <label>Elements per column (NY)</label>
+    <input type="range" id="ny" min="2" max="16" value="4" step="1">
+    <div style="font-size:11px;color:#556;margin-top:8px;">Same as NX row slider above — NY adjusts independently</div>
+  </div>
+</div>
+
+<div id="warn_box" class="warn" style="display:none;"></div>
+
+<div class="metrics">
+  <div class="metric"><div class="mlabel">Half-wavelength spacing</div><div class="mval" id="m_spacing">11.5 cm</div></div>
+  <div class="metric"><div class="mlabel">Array width</div><div class="mval" id="m_width">34.6 cm</div></div>
+  <div class="metric"><div class="mlabel">Array height</div><div class="mval" id="m_height">34.6 cm</div></div>
+  <div class="metric"><div class="mlabel">3dB beamwidth</div><div class="mval" id="m_bw">25.0°</div></div>
+</div>
+
+<div class="canvases">
+  <div class="cpanel">
+    <h2>Beam pattern — azimuth cut (polar, linear scale)</h2>
+    <canvas id="polar_canvas" height="320"></canvas>
+  </div>
+  <div class="cpanel">
+    <h2>Array element layout (to scale, cm)</h2>
+    <canvas id="array_canvas" height="320"></canvas>
+  </div>
+</div>
+
+<script>
+const C = 3e8;
+
+function getParams() {
+  const freq = parseFloat(document.getElementById('freq').value) * 1e6;
+  const nx = parseInt(document.getElementById('nx').value);
+  const ny = parseInt(document.getElementById('ny').value);
+  const steer_deg = parseFloat(document.getElementById('steer').value);
+  return { freq, nx, ny, steer_deg };
+}
+
+function computePattern(freq, nx, ny, steer_deg) {
+  const lambda = C / freq;
+  const d = lambda / 2;
+  const steer_rad = steer_deg * Math.PI / 180;
+  const angles = [];
+  const gains = [];
+  for (let a = -90; a <= 90; a += 0.5) {
+    const theta = a * Math.PI / 180;
+    const psi_x = Math.PI * (Math.sin(theta) - Math.sin(steer_rad));
+    let AF_x = 0, AF_y = 0;
+    for (let n = 0; n < nx; n++) AF_x += Math.cos(n * psi_x);
+    for (let m = 0; m < ny; m++) AF_y += Math.cos(m * psi_x);
+    const af = (AF_x / nx) * (AF_y / ny);
+    angles.push(a);
+    gains.push(Math.abs(af));
+  }
+  return { angles, gains, lambda, d };
+}
+
+function beamwidth3dB(angles, gains) {
+  const peak = Math.max(...gains);
+  const thresh = peak / Math.SQRT2;
+  let left = null, right = null;
+  for (let i = 0; i < gains.length; i++) {
+    if (gains[i] >= thresh) { if (left === null) left = angles[i]; right = angles[i]; }
+  }
+  if (left === null || right === null) return 0;
+  return right - left;
+}
+
+function drawPolar(canvas, angles, gains, steer_deg) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const cx = W / 2, cy = H * 0.9;
+  const R = Math.min(W, H) * 0.78;
+
+  ctx.strokeStyle = '#223';
+  ctx.lineWidth = 0.5;
+  for (let r = 0.25; r <= 1.0; r += 0.25) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * r, Math.PI, 0);
+    ctx.stroke();
+    ctx.fillStyle = '#446';
+    ctx.font = '10px sans-serif';
+    ctx.fillText((r * 100).toFixed(0) + '%', cx + R * r + 2, cy - 2);
+  }
+
+  for (let a = -90; a <= 90; a += 30) {
+    const rad = (90 - a) * Math.PI / 180;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + R * Math.cos(rad - Math.PI / 2 + Math.PI / 2), cy - R * Math.sin(rad - Math.PI / 2 + Math.PI / 2));
+    const ar = a * Math.PI / 180;
+    ctx.lineTo(cx + R * Math.sin(ar), cy - R * Math.cos(ar));
+    ctx.strokeStyle = '#223';
+    ctx.stroke();
+    ctx.fillStyle = '#556';
+    ctx.font = '10px sans-serif';
+    const lx = cx + (R + 12) * Math.sin(ar);
+    const ly = cy - (R + 12) * Math.cos(ar);
+    ctx.fillText(a + '°', lx - 8, ly + 4);
+  }
+
+  const peak = Math.max(...gains);
+  ctx.beginPath();
+  ctx.strokeStyle = '#a0c4ff';
+  ctx.lineWidth = 2;
+  for (let i = 0; i < angles.length; i++) {
+    const a = angles[i] * Math.PI / 180;
+    const g = gains[i] / peak;
+    const x = cx + R * g * Math.sin(a);
+    const y = cy - R * g * Math.cos(a);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  const sa = steer_deg * Math.PI / 180;
+  ctx.beginPath();
+  ctx.strokeStyle = '#ff6b6b';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 4]);
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + R * Math.sin(sa), cy - R * Math.cos(sa));
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#ff6b6b';
+  ctx.font = '11px sans-serif';
+  ctx.fillText('steer', cx + R * 0.6 * Math.sin(sa) + 4, cy - R * 0.6 * Math.cos(sa));
+}
+
+function drawArray(canvas, nx, ny, d_cm) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const margin = 30;
+  const aw = W - margin * 2;
+  const ah = H - margin * 2;
+  const step_x = nx > 1 ? aw / (nx - 1) : aw;
+  const step_y = ny > 1 ? ah / (ny - 1) : ah;
+  const r = Math.min(step_x, step_y) * 0.3;
+
+  ctx.strokeStyle = '#334';
+  ctx.lineWidth = 0.5;
+  for (let i = 0; i < nx; i++) {
+    const x = margin + (nx > 1 ? i * step_x : aw / 2);
+    ctx.beginPath(); ctx.moveTo(x, margin); ctx.lineTo(x, H - margin); ctx.stroke();
+  }
+  for (let j = 0; j < ny; j++) {
+    const y = margin + (ny > 1 ? j * step_y : ah / 2);
+    ctx.beginPath(); ctx.moveTo(margin, y); ctx.lineTo(W - margin, y); ctx.stroke();
+  }
+
+  for (let i = 0; i < nx; i++) {
+    for (let j = 0; j < ny; j++) {
+      const x = margin + (nx > 1 ? i * step_x : aw / 2);
+      const y = margin + (ny > 1 ? j * step_y : ah / 2);
+      ctx.beginPath();
+      ctx.arc(x, y, Math.max(r, 3), 0, Math.PI * 2);
+      ctx.fillStyle = '#a0c4ff';
+      ctx.fill();
+    }
+  }
+
+  ctx.fillStyle = '#556';
+  ctx.font = '10px sans-serif';
+  const total_w = (nx - 1) * d_cm;
+  const total_h = (ny - 1) * d_cm;
+  ctx.fillText(total_w.toFixed(1) + ' cm', margin, H - 6);
+  ctx.save();
+  ctx.translate(10, H - margin);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText(total_h.toFixed(1) + ' cm', 0, 0);
+  ctx.restore();
+}
+
+function update() {
+  const { freq, nx, ny, steer_deg } = getParams();
+  const lambda = C / freq;
+  const lambda_cm = lambda * 100;
+  const d_cm = lambda_cm / 2;
+
+  document.getElementById('wl_display').textContent = lambda_cm.toFixed(1) + ' cm';
+  document.getElementById('steer_val').textContent = steer_deg;
+  document.getElementById('nx_val').textContent = nx;
+  document.getElementById('ny_val').textContent = ny;
+  document.getElementById('total_el').textContent = nx * ny;
+  document.getElementById('m_spacing').textContent = d_cm.toFixed(1) + ' cm';
+  document.getElementById('m_width').textContent = ((nx - 1) * d_cm).toFixed(1) + ' cm';
+  document.getElementById('m_height').textContent = ((ny - 1) * d_cm).toFixed(1) + ' cm';
+
+  const { angles, gains } = computePattern(freq, nx, ny, steer_deg);
+  const bw = beamwidth3dB(angles, gains);
+  document.getElementById('m_bw').textContent = bw.toFixed(1) + '°';
+
+  const warn = document.getElementById('warn_box');
+  const array_w = (nx - 1) * d_cm;
+  const array_h = (ny - 1) * d_cm;
+  if (array_w > 80 || array_h > 80) {
+    warn.style.display = 'block';
+    warn.textContent = 'Array physical size exceeds 80cm in one dimension (' + array_w.toFixed(0) + 'cm x ' + array_h.toFixed(0) + 'cm). Not concealable in a backpack at this frequency/element count.';
+  } else {
+    warn.style.display = 'none';
+  }
+
+  const polar = document.getElementById('polar_canvas');
+  polar.width = polar.offsetWidth || 300;
+  drawPolar(polar, angles, gains, steer_deg);
+
+  const arr = document.getElementById('array_canvas');
+  arr.width = arr.offsetWidth || 300;
+  drawArray(arr, nx, ny, d_cm);
+}
+
+document.getElementById('freq').addEventListener('input', update);
+document.getElementById('nx').addEventListener('input', update);
+document.getElementById('ny').addEventListener('input', update);
+document.getElementById('steer').addEventListener('input', update);
+
+window.addEventListener('resize', update);
+update();
+</script>
+</body>
+</html>
