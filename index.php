@@ -12,6 +12,19 @@
     
     <style>
 
+        /* Palette for the Plex reset card (.doaction, .status, #resetplex-log).
+           These were referenced but never defined, so the button rendered
+           unstyled. */
+        :root {
+            --card:  rgba(255, 255, 255, 0.8);
+            --line:  #c3c8d2;
+            --fg:    #333;
+            --muted: #6a7180;
+            --ok:    #2e7d32;
+            --err:   #c62828;
+            --busy:  #1565c0;
+        }
+
         .new-card {
             width: min(760px, 100%);
             background: var(--card);
@@ -114,20 +127,21 @@
         /* The icon */
         .doaction {
             flex: none;
-            width: 52px;
-            height: 52px;
-            border: 1px solid var(--line);
+            width: 96px;
+            height: 96px;
+            margin-top: 12px;
+            border: 2px solid var(--line);
             border-radius: 50%;
-            background: #232833;
+            background: #f4f6fa;
             color: var(--fg);
-            font-size: 26px;
+            font-size: 46px;
             line-height: 1;
             cursor: pointer;
             display: grid;
             place-items: center;
             transition: background .15s, color .15s, border-color .15s;
         }
-        .doaction:hover:not(:disabled) { background: #2b3240; }
+        .doaction:hover:not(:disabled) { background: #e6eaf2; }
         .doaction:focus-visible { outline: 2px solid #5b8cff; outline-offset: 2px; }
         .doaction:disabled { cursor: progress; }
         .doaction.spin { animation: spin 1s linear infinite; color: var(--busy); border-color: var(--busy); }
@@ -136,9 +150,11 @@
         @keyframes spin { to { transform: rotate(360deg); } }
 
         #resetplex-log {
-            margin: 16px 0 0;
-            padding: 12px;
-            max-height: 48vh;
+            margin: 14px 0 0;
+            padding: 10px;
+            width: 90%;
+            text-align: left;
+            max-height: 120px;
             overflow: auto;
             background: #101217;
             border: 1px solid var(--line);
@@ -203,8 +219,7 @@
                 echo "<h2>Plex <span class='host'>mini</span></h2>";
                 echo "<p id='resetplex-status' class='status'>Ready</p>";
                 echo "</div>";
-                echo "<button id='btn-resetplex' class='action' title='Reset Plex' aria-label='Reset Plex'>&#x27F3;</button>";
-                echo "</header>";
+                echo "<button id='btn-resetplex' class='doaction' title='Reset Plex' aria-label='Reset Plex'>&#x27F3;</button>";
                 echo "<pre id='resetplex-log' hidden aria-live='polite'></pre>";
                 echo "</div>";
                 /////////////////////////////////////
@@ -245,6 +260,7 @@
             const btn = document.getElementById('btn-resetplex');
             const log = document.getElementById('resetplex-log');
             const status = document.getElementById('resetplex-status');
+            if (!btn || !log) return;   // card not on the page
 
             let es = null;
 
@@ -329,20 +345,17 @@
 
      
 
+            btn.addEventListener('click', () => {
+                // Already streaming: a reset is in flight, let it run.
+                if (es) return;
+                log.textContent = '';
+                log.hidden = true;
+                listen();
+            });
+
             // On load, show the last run or join one in progress.
             resync();
         })();
-
-        document.getElementById('btn-resetplex').addEventListener('click', (event) => {
-            if (es) {
-                console.log("[server] already running");
-            };
-
-            console.log("[server] starting");
-            log.textContent = '';
-            log.hidden = true;
-            listen();
-        });
 
         async function sendPostRequest(action_id) {
             const url = '/doaction.php';
@@ -392,20 +405,20 @@
             }
         }
 
-        document.getElementById('start-button').addEventListener('click', (event) => {
-            event.preventDefault();
-            sendPostRequest("START");
-        });
+        // The tracker image-map above is commented out, so these ids may not
+        // exist; binding blind threw and took the rest of this script with it.
+        const onClick = (id, action) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('click', (event) => {
+                event.preventDefault();
+                sendPostRequest(action);
+            });
+        };
 
-        document.getElementById('stop-button').addEventListener('click', (event) => {
-            event.preventDefault();
-            sendPostRequest("STOP");
-        });
-
-        document.getElementById('status-button').addEventListener('click', (event) => {
-            event.preventDefault();
-            sendPostRequest("GET_STATUS");
-        });
+        onClick('start-button', "START");
+        onClick('stop-button', "STOP");
+        onClick('status-button', "GET_STATUS");
 
 
 
